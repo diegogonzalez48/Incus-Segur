@@ -1,0 +1,4 @@
+# Connecta el node al segment WAN (eth1).
+description: Lab 2 · node del segment WAN
+devices:
+  eth1: {type: nic, name: eth1, network: lab2-wan}

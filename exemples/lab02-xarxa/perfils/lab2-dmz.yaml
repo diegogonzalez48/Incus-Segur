@@ -1,0 +1,4 @@
+# Connecta el node al segment DMZ (eth1).
+description: Lab 2 · node del segment DMZ
+devices:
+  eth1: {type: nic, name: eth1, network: lab2-dmz}

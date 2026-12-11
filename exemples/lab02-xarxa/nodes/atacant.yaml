@@ -1,0 +1,8 @@
+version: 2
+ethernets:
+  eth0: {dhcp4: true}
+  eth1:
+    addresses: [10.0.0.66/24]
+    routes:
+      - {to: 172.16.0.0/24, via: 10.0.0.2}
+      - {to: 192.168.10.0/24, via: 10.0.0.2}

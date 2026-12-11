@@ -1,0 +1,24 @@
+# Perfil «web-cloud-init»: configura un servidor web en crear el contenidor, amb cloud-init.
+# Cal una imatge de la variant /cloud (p. ex. images:ubuntu/26.04/cloud): les altres no porten cloud-init.
+#   incus launch images:ubuntu/26.04/cloud web --profile default --profile segur --profile web-cloud-init
+#   incus exec web -- cloud-init status --wait
+description: Servidor Nginx configurat amb cloud-init
+config:
+  cloud-init.user-data: |
+    #cloud-config
+    package_update: true
+    packages:
+      - nginx
+    write_files:
+      # Capçaleres de seguretat bàsiques.
+      - path: /etc/nginx/conf.d/00-seguretat.conf
+        content: |
+          add_header X-Content-Type-Options nosniff always;
+          add_header X-Frame-Options DENY always;
+      - path: /var/www/html/index.html
+        content: |
+          <h1>Servidor creat amb cloud-init</h1>
+    runcmd:
+      # No anunciar la versió de Nginx (Ubuntu 26.04 porta `server_tokens build;` a nginx.conf).
+      - sed -i -E 's/^(\s*)#?\s*server_tokens\s+\w+;.*/\1server_tokens off;/' /etc/nginx/nginx.conf
+      - nginx -t && systemctl restart nginx

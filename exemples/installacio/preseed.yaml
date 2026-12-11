@@ -1,0 +1,37 @@
+# Preconfiguració d'Incus per al laboratori (equival a respondre les preguntes d'`incus admin init`).
+#   sudo incus admin init --preseed < preseed.yaml
+# Per veure la configuració actual en aquest mateix format: incus admin init --dump
+
+config:
+  # API remota desactivada: només s'hi accedeix pel sòcol Unix local (grup incus-admin).
+  # Per obrir-la, vegeu la pàgina 6 (certificats/OIDC): core.https_address: 192.168.56.30:8443
+  images.auto_update_interval: "6"   # comprova actualitzacions de les imatges cada 6 hores
+
+networks:
+  # Xarxa de gestió amb NAT: dona sortida a Internet als contenidors per instal·lar paquets.
+  # 10.200.0.0/24 no coincideix amb cap xarxa del curs (aula, 0374, 0378, C037).
+  - name: incusbr0
+    type: bridge
+    config:
+      ipv4.address: 10.200.0.1/24
+      ipv4.nat: "true"
+      ipv6.address: none
+
+storage_pools:
+  # btrfs sobre un fitxer de 20 GiB: instantànies i còpies instantànies, i quotes de disc per instància.
+  - name: default
+    driver: btrfs
+    config:
+      size: 20GiB
+
+profiles:
+  - name: default
+    devices:
+      eth0:
+        name: eth0
+        network: incusbr0
+        type: nic
+      root:
+        path: /
+        pool: default
+        type: disk

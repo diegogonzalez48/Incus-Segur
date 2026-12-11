@@ -1,0 +1,82 @@
+site_name: Incus segur
+site_description: Guia pràctica per aprendre Incus des de la ciberseguretat (contenidors de sistema i VM a Ubuntu 26.04 i AlmaLinux 10, amb Vagrant per a l'aula) – CFGS ASIX perfil ciberseguretat
+site_author: Diego González
+site_url: https://diegogonzalez48.github.io/Incus-Segur/
+repo_url: https://github.com/diegogonzalez48/Incus-Segur
+repo_name: Incus-Segur
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: material
+  language: ca
+  # Fonts del sistema: el navegador no contacta amb Google Fonts.
+  font: false
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Mode fosc
+    - scheme: slate
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clar
+nav:
+  - Inici: index.md
+  - "Comença aquí":
+      - "Incus el 2026: què és i quan triar-lo": context-2026.md
+      - "1 · Instal·lació segura": installacio.md
+      - "2 · Primers passos": primers-passos.md
+      - "3 · Imatges": imatges.md
+  - "Aprèn a fons":
+      - "4 · Perfils, cloud-init i laboratoris declaratius": perfils-cloud-init.md
+      - "5 · Xarxes i aïllament": xarxes.md
+      - "6 · Seguretat d'Incus": seguretat.md
+  - "Laboratoris de ciberseguretat":
+      - "Lab 1 · Bastionatge amb Ansible (Ubuntu i AlmaLinux)": laboratoris/lab01-bastionatge.md
+      - "Lab 2 · Xarxa WAN/LAN/DMZ amb contenidors": laboratoris/lab02-xarxa.md
+      - "Lab 3 · Limitar i observar recursos": laboratoris/lab03-limits.md
+      - "Lab 4 · Privilegiat vs no privilegiat": laboratoris/lab04-privilegiat.md
+  - Annexos:
+      - "A · Incus amb Vagrant (PC de l'aula)": annexos/vagrant.md
+      - "B · Incus a Proxmox i per a l'A7 de 0378": annexos/proxmox.md
+      - "C · Incus amb OpenTofu": annexos/opentofu.md
+      - "D · Xuleta d'ordres": annexos/xuleta.md
+      - "E · Resolució de problemes": annexos/problemes.md
+  - Bibliografia oficial: bibliografia.md
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  # Inclou els fitxers de exemples/ dins les pàgines: el codi del web i el del repositori són el mateix.
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true

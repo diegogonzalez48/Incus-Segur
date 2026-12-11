@@ -1,0 +1,33 @@
+# Perfil «segur»: línia de base per a qualsevol contenidor del laboratori.
+#   incus profile create segur < segur.yaml      (o ./aplica-perfils.sh)
+#   incus launch images:ubuntu/26.04 prova --profile default --profile segur
+# Els perfils s'apliquen per ordre: el darrer guanya. Per això «segur» va després de «default».
+description: Línia de base de seguretat per a contenidors de laboratori
+config:
+  # Contenidor sense privilegis (és el valor per defecte, però el deixem escrit i revisable).
+  security.privileged: "false"
+  # Cada contenidor rep un rang d'UID/GID propi: si un s'escapa, no és el mateix usuari que els altres.
+  security.idmap.isolated: "true"
+  # Sense contenidors niuats (Docker o Incus a dins) llevat que es demani expressament.
+  security.nesting: "false"
+  # Límits contra la denegació de servei (vegeu el Lab 3).
+  limits.cpu: "1"
+  limits.memory: 512MiB
+  limits.processes: "500"
+  # No arrenca sol quan es reinicia l'amfitrió: el laboratori s'aixeca quan es vol.
+  boot.autostart: "false"
+devices:
+  eth0:
+    type: nic
+    name: eth0
+    network: incusbr0
+    # No pot falsejar la MAC ni l'adreça IPv4 que li ha donat el DHCP d'Incus.
+    security.ipv4_filtering: "true"
+    # No pot parlar directament amb altres contenidors que també tinguin port_isolation.
+    security.port_isolation: "true"
+  root:
+    type: disk
+    path: /
+    pool: default
+    # Quota de disc (cal un controlador que la suporti: btrfs, zfs o lvm; amb dir s'ignora).
+    size: 4GiB

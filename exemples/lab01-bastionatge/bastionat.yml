@@ -1,0 +1,74 @@
+# Lab 1 · Bastionatge d'un contenidor amb Ansible, per a Ubuntu 26.04 i AlmaLinux 10.
+# S'executa des de la VM amfitriona:  ansible-playbook -i inventari.yml bastionat.yml
+# Idempotent: tornar a executar-lo no canvia res si ja està aplicat.
+- name: Bastionatge bàsic del contenidor
+  hosts: all
+  become: true
+  tasks:
+    - name: Instal·la els paquets de seguretat (Ubuntu)
+      ansible.builtin.apt:
+        name: [openssh-server, fail2ban, auditd]
+        update_cache: true
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Instal·la els paquets de seguretat (AlmaLinux)
+      ansible.builtin.dnf:
+        name: [openssh-server, fail2ban, audit]
+      when: ansible_facts['os_family'] == "RedHat"
+
+    - name: El directori de sshd_config.d existeix
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config.d
+        state: directory
+        mode: "0755"
+
+    - name: SSH només amb clau (01- perquè es llegeixi abans que res)
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/01-bastionat.conf
+        mode: "0644"
+        content: |
+          PermitRootLogin no
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          PubkeyAuthentication yes
+          X11Forwarding no
+          MaxAuthTries 3
+        # Valida la configuració sencera abans d'acceptar el canvi; si falla, no es desa.
+        validate: sh -c 'install -d -m0755 /run/sshd; sshd -t -f %s'
+      notify: Reinicia SSH
+
+    - name: Regla d'auditoria per als fitxers d'identitat
+      ansible.builtin.copy:
+        dest: /etc/audit/rules.d/identitat.rules
+        mode: "0640"
+        content: |
+          -w /etc/passwd -p wa -k identitat
+          -w /etc/shadow -p wa -k identitat
+          -w /usr/bin/sudo -p x -k ordres_sudo
+
+    - name: fail2ban vigila SSH
+      ansible.builtin.copy:
+        dest: /etc/fail2ban/jail.d/sshd.local
+        mode: "0644"
+        content: |
+          [sshd]
+          enabled = true
+          maxretry = 3
+          bantime = 1h
+      notify: Reinicia fail2ban
+
+    - name: Serveis actius a l'arrencada
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        enabled: true
+      loop: [fail2ban]
+
+  handlers:
+    - name: Reinicia SSH
+      ansible.builtin.systemd_service:
+        name: "{{ 'ssh' if ansible_facts['os_family'] == 'Debian' else 'sshd' }}"
+        state: restarted
+    - name: Reinicia fail2ban
+      ansible.builtin.systemd_service:
+        name: fail2ban
+        state: restarted

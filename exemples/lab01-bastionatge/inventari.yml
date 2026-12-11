@@ -1,0 +1,13 @@
+# Inventari del Lab 1: dos contenidors, als quals Ansible es connecta amb el connector d'Incus
+# (community.general.incus). No cal SSH ni claus: Ansible fa servir `incus exec` per darrere.
+# Alternativa amb SSH: canvia ansible_connection a ssh i posa ansible_host amb la IP del contenidor.
+all:
+  vars:
+    ansible_connection: community.general.incus
+    ansible_incus_remote: local
+    ansible_python_interpreter: /usr/bin/python3
+  hosts:
+    ubu01:
+      ansible_incus_host: lab1-ubu01
+    alma01:
+      ansible_incus_host: lab1-alma01

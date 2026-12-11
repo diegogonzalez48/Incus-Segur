@@ -1,0 +1,7 @@
+# Perfil «limitat» del Lab 3: quotes de recursos contra la denegació de servei.
+description: Lab 3 · contenidor amb quotes de CPU, memòria i processos
+config:
+  limits.cpu: "1"                  # com a màxim 1 nucli
+  limits.memory: 256MiB            # límit dur de memòria
+  limits.memory.swap: "false"      # no pot fer servir l'intercanvi per esquivar el límit
+  limits.processes: "100"          # màxim de processos (protecció contra fork bombs)

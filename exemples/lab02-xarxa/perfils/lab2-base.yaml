@@ -1,0 +1,22 @@
+# Perfil comú a tots els nodes del Lab 2.
+# eth0 va a la xarxa de gestió (lab2-gestio, amb NAT) només per instal·lar paquets, com l'adaptador NAT
+# de Vagrant. Amb port_isolation, els nodes NO es poden parlar per aquesta xarxa: el trànsit entre
+# segments ha de passar per fw01.
+description: Lab 2 · base (gestió aïllada, límits i seguretat)
+config:
+  security.privileged: "false"
+  security.idmap.isolated: "true"
+  limits.cpu: "1"
+  limits.memory: 256MiB
+  limits.processes: "300"
+  boot.autostart: "false"
+devices:
+  eth0:
+    type: nic
+    name: eth0
+    network: lab2-gestio
+    security.port_isolation: "true"
+  root:
+    type: disk
+    path: /
+    pool: default

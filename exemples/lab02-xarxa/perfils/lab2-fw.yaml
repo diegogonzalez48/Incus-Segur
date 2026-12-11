@@ -1,0 +1,6 @@
+# fw01: tres potes (WAN, LAN i DMZ). L'adreçament el posa cloud-init (nodes/fw01.yaml).
+description: Lab 2 · encaminador i tallafocs
+devices:
+  eth1: {type: nic, name: eth1, network: lab2-wan}
+  eth2: {type: nic, name: eth2, network: lab2-lan}
+  eth3: {type: nic, name: eth3, network: lab2-dmz}
