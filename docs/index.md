@@ -83,3 +83,6 @@ VM d'Incus amb virtualització niuada). El PC de referència de l'aula té 8–1
 | Ubuntu | 26.04 LTS | Amfitrió i imatges |
 | AlmaLinux | 10 | Amfitrió i imatges; Incus pel COPR de la comunitat |
 | Vagrant / VirtualBox | 2.4.9 / 7.2 | Només per aixecar la VM amfitriona a l'aula |
+
+!!! note "Llicència i autoria"
+    Material docent de Diego González (curs 2026-27), amb llicència [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca). Les marques són dels seus propietaris.
