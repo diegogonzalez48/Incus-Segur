@@ -14,14 +14,7 @@
 
 ## Topologia
 
-```text
-          lab2-wan 10.0.0.0/24                        lab2-dmz 172.16.0.0/24
-  atacant (.66) ─────────── (.2) fw01 (.1) ─────────── web01 (.10)  Nginx
-                                  │ (.1)
-                           lab2-lan 192.168.10.0/24
-                                  │
-                              pc01 (.20)
-```
+[![WAN, DMZ i LAN separades per fw01, i què pot parlar amb què](../assets/images/lab2-zones.svg){ width="800" loading=lazy }](../assets/images/lab2-zones.svg)
 
 | Origen → destinació | Permès | Per què |
 | --- | --- | --- |
