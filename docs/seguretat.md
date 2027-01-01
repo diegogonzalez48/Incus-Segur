@@ -7,6 +7,8 @@ comprovació.
 
 ## La idea central: contenidor sense privilegis
 
+[![El root de dins és l'usuari 1000000 a l'amfitrió](assets/images/sense-privilegis.svg){ width="800" loading=lazy }](assets/images/sense-privilegis.svg)
+
 Un contenidor **sense privilegis** s'executa dins d'un **espai de noms d'usuari**: el root de dins (UID 0)
 es correspon amb un **UID normal i sense privilegis a l'amfitrió** (p. ex. 1000000). Un root dins del
 contenidor, a l'amfitrió, és un don ningú.
